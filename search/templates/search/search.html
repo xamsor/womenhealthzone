@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block title %}Search - Women Health Zone{% endblock %}
+
+{% block content %}
+<section class="py-16">
+    <div class="max-w-3xl mx-auto px-6">
+        <h1 class="text-3xl font-bold text-slate-900 mb-6">Search</h1>
+
+        <form action="/search/" method="get" class="flex gap-2 mb-8">
+            <input type="text" name="query" value="{{ search_query|default:'' }}" placeholder="Search articles and tools..." class="flex-1 px-4 py-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:border-emerald-500">
+            <button type="submit" class="px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-lg hover:bg-emerald-700 transition-colors">Search</button>
+        </form>
+
+        {% if search_query %}
+        <p class="text-sm text-slate-500 mb-6">
+            {% if search_results.paginator.count %}
+            {{ search_results.paginator.count }} result{{ search_results.paginator.count|pluralize }} for "<strong>{{ search_query }}</strong>"
+            {% else %}
+            No results for "<strong>{{ search_query }}</strong>"
+            {% endif %}
+        </p>
+        {% endif %}
+
+        <div class="space-y-4">
+            {% for result in search_results %}
+            <article class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+                <h2 class="text-lg font-semibold text-slate-900 mb-1">
+                    <a href="{% pageurl result %}" class="no-underline hover:text-emerald-600 transition-colors">{{ result.title }}</a>
+                </h2>
+                {% if result.search_description %}
+                <p class="text-sm text-slate-500">{{ result.search_description }}</p>
+                {% endif %}
+            </article>
+            {% empty %}
+            {% if search_query %}
+            <p class="text-slate-500">Try different keywords or browse the <a href="/blog/" class="text-emerald-600 no-underline hover:underline">blog</a>.</p>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if search_results.has_other_pages %}
+        <nav class="mt-8 flex justify-center gap-2">
+            {% if search_results.has_previous %}
+            <a href="?query={{ search_query }}&page={{ search_results.previous_page_number }}" class="px-4 py-2 text-sm bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200 no-underline">&larr; Previous</a>
+            {% endif %}
+            {% if search_results.has_next %}
+            <a href="?query={{ search_query }}&page={{ search_results.next_page_number }}" class="px-4 py-2 text-sm bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200 no-underline">Next &rarr;</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

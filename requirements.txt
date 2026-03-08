@@ -1,0 +1,8 @@
+Django>=6,<6.1
+wagtail>=7.3,<7.4
+wagtail-cache>=3,<4
+whitenoise>=6.8,<7
+gunicorn>=23,<24
+psycopg2-binary>=2.9,<3
+Pillow>=11,<12
+requests>=2.31,<3

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Health Blog - Women Health Zone{% endblock %}
+{% block meta_description %}Evidence-based health articles for women. Topics include nutrition, fitness, reproductive health, mental wellness, and more.{% endblock %}
+{% block canonical %}https://womenhealthzone.com/blog/{% endblock %}
+
+{% block content %}
+<section class="py-16">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="mb-10">
+            <h1 class="text-4xl font-bold text-slate-900 mb-3">Women's Health Blog</h1>
+            <p class="text-lg text-slate-500">Evidence-based insights for every stage of life.</p>
+        </div>
+
+        <!-- Category filter -->
+        {% if categories %}
+        <div class="flex flex-wrap gap-2 mb-10">
+            <a href="/blog/" class="px-4 py-2 text-sm font-medium rounded-full transition-colors no-underline {% if not active_category %}bg-emerald-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                All
+            </a>
+            {% for cat in categories %}
+            <a href="/blog/?category={{ cat.slug }}" class="px-4 py-2 text-sm font-medium rounded-full transition-colors no-underline {% if active_category == cat.slug %}bg-emerald-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Post list -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+            <article class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                {% if post.featured_image %}
+                <a href="{% pageurl post %}" class="block h-44 overflow-hidden no-underline">
+                    {% image post.featured_image fill-400x220 as post_img %}
+                    <img src="{{ post_img.url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
+                </a>
+                {% endif %}
+                <div class="p-5">
+                    {% if post.categories.all %}
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        {% for cat in post.categories.all %}
+                        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wide">{{ cat.name }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <h2 class="text-lg font-semibold text-slate-900 mb-2">
+                        <a href="{% pageurl post %}" class="no-underline hover:text-emerald-600 transition-colors">{{ post.title }}</a>
+                    </h2>
+                    {% if post.excerpt %}
+                    <p class="text-sm text-slate-500 mb-3 line-clamp-2">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <time class="text-xs text-slate-400" datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"M j, Y" }}</time>
+                </div>
+            </article>
+            {% empty %}
+            <p class="text-slate-500 col-span-3">No posts yet.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if posts.has_other_pages %}
+        <nav class="mt-12 flex justify-center items-center gap-2">
+            {% if posts.has_previous %}
+            <a href="?{% if active_category %}category={{ active_category }}&{% endif %}page={{ posts.previous_page_number }}" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 no-underline">&larr; Previous</a>
+            {% endif %}
+            {% for num in posts.paginator.page_range %}
+                {% if posts.number == num %}
+                <span class="px-3 py-2 text-sm font-semibold text-white bg-emerald-600 rounded-lg">{{ num }}</span>
+                {% elif num > posts.number|add:"-3" and num < posts.number|add:"3" %}
+                <a href="?{% if active_category %}category={{ active_category }}&{% endif %}page={{ num }}" class="px-3 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 no-underline">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if posts.has_next %}
+            <a href="?{% if active_category %}category={{ active_category }}&{% endif %}page={{ posts.next_page_number }}" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 no-underline">Next &rarr;</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-8 mb-8">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="bg-emerald-50 rounded-xl p-6 text-center border border-emerald-100">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Stay informed about your health</h3>
+            <p class="text-sm text-slate-500 mb-4">Get the latest women's health articles delivered to your inbox.</p>
+            <div class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="px-4 py-2 rounded-lg border border-slate-200 text-sm w-full sm:flex-1">
+                <button type="button" class="w-full sm:w-auto px-5 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-lg hover:bg-emerald-700 transition-colors">Subscribe</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

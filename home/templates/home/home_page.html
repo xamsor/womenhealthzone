@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}Women Health Zone - Health Calculators & Wellness Blog{% endblock %}
+{% block meta_description %}Free health calculators for women: BMI, ideal weight, ovulation, period tracker and more. Plus expert articles on women's health and wellness.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-emerald-50 to-teal-50 pt-24 pb-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 text-sm font-semibold rounded-full mb-6">Free Health Tools for Women</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">Your Personal Health Companion</h1>
+        <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+            Free calculators and expert articles to help you understand and take control of your health.
+            Track your cycle, calculate your BMI, find your ideal weight, and more.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/tools/" class="inline-block px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors no-underline">
+                Try Free Calculators
+            </a>
+            <a href="/blog/" class="inline-block px-6 py-3 bg-white text-slate-700 font-semibold rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors no-underline">
+                Read Health Articles
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Calculator cards -->
+<section class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-slate-900 mb-3">Free Health Calculators</h2>
+            <p class="text-slate-500">Practical tools to help you stay on top of your health.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="/tools/bmi-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-1m6 1l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-1m0-1v1m0 0v1m0 10V9"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">BMI Calculator</h3>
+                <p class="text-sm text-slate-500">Calculate your Body Mass Index with metric or imperial units.</p>
+            </a>
+            <a href="/tools/ideal-weight-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Ideal Weight</h3>
+                <p class="text-sm text-slate-500">Find your ideal weight range based on height and frame size.</p>
+            </a>
+            <a href="/tools/waist-hip-ratio-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Waist-to-Hip Ratio</h3>
+                <p class="text-sm text-slate-500">Assess your cardiovascular health risk with this simple measurement.</p>
+            </a>
+            <a href="/tools/ovulation-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Ovulation Calculator</h3>
+                <p class="text-sm text-slate-500">Find your fertile window and most likely ovulation days.</p>
+            </a>
+            <a href="/tools/conception-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Conception Calculator</h3>
+                <p class="text-sm text-slate-500">Calculate your estimated due date from your conception date.</p>
+            </a>
+            <a href="/tools/period-calculator/" class="block bg-white rounded-xl border border-slate-200 p-6 hover:shadow-md hover:border-emerald-200 transition-all no-underline group">
+                <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">Period Calculator</h3>
+                <p class="text-sm text-slate-500">Predict your next 6 periods based on your cycle length.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Blog Posts -->
+{% if featured_posts %}
+<section class="py-16 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-1">Latest Health Articles</h2>
+                <p class="text-slate-500">Evidence-based insights for women's health.</p>
+            </div>
+            <a href="/blog/" class="text-sm text-slate-500 hover:text-emerald-600 no-underline transition-colors">View all articles &rarr;</a>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for post in featured_posts %}
+            <article class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+                {% if post.featured_image %}
+                <a href="{% pageurl post %}" class="block h-44 overflow-hidden no-underline">
+                    {% image post.featured_image fill-400x220 as post_img %}
+                    <img src="{{ post_img.url }}" alt="{{ post.title }}" class="w-full h-full object-cover">
+                </a>
+                {% endif %}
+                <div class="p-5">
+                    {% if post.categories.all %}
+                    <div class="flex flex-wrap gap-2 mb-2">
+                        {% for cat in post.categories.all %}
+                        <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wide">{{ cat.name }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <h3 class="text-base font-semibold text-slate-900 mb-2">
+                        <a href="{% pageurl post %}" class="no-underline hover:text-emerald-600 transition-colors">{{ post.title }}</a>
+                    </h3>
+                    {% if post.excerpt %}
+                    <p class="text-sm text-slate-500 line-clamp-2 mb-3">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <time class="text-xs text-slate-400" datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"M j, Y" }}</time>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Trust signals -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-2xl font-bold text-slate-900 mb-10">Why Women Trust Us</h2>
+        <div class="grid sm:grid-cols-3 gap-8">
+            <div>
+                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-2">Evidence-Based</h3>
+                <p class="text-sm text-slate-500">All calculators use medically recognized formulas and methods.</p>
+            </div>
+            <div>
+                <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-2">Private & Secure</h3>
+                <p class="text-sm text-slate-500">All calculations happen in your browser. No data is stored or shared.</p>
+            </div>
+            <div>
+                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-2">Made for Women</h3>
+                <p class="text-sm text-slate-500">Every tool is designed with women's unique health needs in mind.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.seo_title|default:page.title }} - Women Health Zone{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:page.search_description|default:page.excerpt }}{% endblock %}
+{% block canonical %}https://womenhealthzone.com{{ page.url }}{% endblock %}
+{% block og_url %}https://womenhealthzone.com{{ page.url }}{% endblock %}
+{% block og_description %}{{ page.meta_description|default:page.search_description|default:page.excerpt }}{% endblock %}
+{% block og_image %}{% if page.featured_image %}{% image page.featured_image width-1200 as og_img %}https://womenhealthzone.com{{ og_img.url }}{% else %}https://womenhealthzone.com{% static 'img/favicon.svg' %}{% endif %}{% endblock %}
+{% block twitter_title %}{{ page.seo_title|default:page.title }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .prose h2 { font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose h3 { font-size: 1.25rem; font-weight: 600; color: #0f172a; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .prose p { margin-bottom: 1rem; line-height: 1.75; }
+    .prose ul { margin-bottom: 1rem; padding-left: 1.5rem; list-style: disc; }
+    .prose ol { margin-bottom: 1rem; padding-left: 1.5rem; list-style: decimal; }
+    .prose li { margin-bottom: 0.25rem; line-height: 1.75; }
+    .prose a { color: #059669; text-decoration: underline; }
+    .prose a:hover { color: #047857; }
+    .prose img { border-radius: 0.5rem; margin: 1.5rem 0; max-width: 100%; }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.875rem; }
+    .prose th, .prose td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
+    .prose th { background: #f0fdf4; font-weight: 600; }
+    .prose blockquote { border-left: 4px solid #059669; padding-left: 1rem; margin: 1.5rem 0; color: #64748b; font-style: italic; }
+    .prose figure { margin: 1.5rem 0; height: auto !important; }
+    .prose figcaption { text-align: center; font-size: 0.875rem; color: #94a3b8; margin-top: 0.5rem; }
+    .prose hr { border: 0; border-top: 2px solid #e2e8f0; margin: 2rem 0; }
+    #toc a { display: block; padding: 4px 0; font-size: 0.875rem; color: #64748b; text-decoration: none; transition: color 0.15s; }
+    #toc a:hover { color: #059669; }
+    #toc a.toc-h3 { padding-left: 1rem; font-size: 0.8125rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<article class="py-12">
+    <div class="max-w-5xl mx-auto px-6">
+        <!-- Header -->
+        <div class="max-w-3xl mb-10">
+            {% if page.featured_image %}
+            <div class="mb-8 rounded-xl overflow-hidden">
+                {% image page.featured_image width-1200 as hero_img %}
+                <img src="{{ hero_img.url }}" alt="{{ page.title }}" class="w-full h-64 md:h-80 object-cover">
+            </div>
+            {% endif %}
+            {% if page.categories.all %}
+            <div class="flex flex-wrap gap-2 mb-3">
+                {% for cat in page.categories.all %}
+                <a href="/blog/?category={{ cat.slug }}" class="text-xs font-semibold text-emerald-600 uppercase tracking-wide no-underline hover:text-emerald-700">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{{ page.title }}</h1>
+            {% if page.excerpt %}
+            <p class="text-lg text-slate-500 mb-4">{{ page.excerpt }}</p>
+            {% endif %}
+            <time class="text-sm text-slate-400" datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|date:"F j, Y" }}</time>
+        </div>
+
+        <!-- Two-column layout -->
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Content -->
+            <div class="flex-1 min-w-0 max-w-3xl prose">
+                {% for block in page.body %}
+                    {% if block.block_type == 'rich_text' %}
+                        {{ block.value }}
+                    {% elif block.block_type == 'html' %}
+                        {{ block.value }}
+                    {% elif block.block_type == 'image' %}
+                        {% image block.value width-800 %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!-- TOC sidebar -->
+            <aside class="hidden lg:block w-56 flex-shrink-0">
+                <div class="sticky top-24">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">On this page</p>
+                    <nav id="toc"></nav>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="max-w-3xl mt-10 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+            <p class="text-xs text-amber-800"><strong>Medical Disclaimer:</strong> This article is for informational purposes only and does not constitute medical advice. Always consult a qualified healthcare provider for personal medical guidance.</p>
+        </div>
+
+        <!-- Related posts -->
+        {% if related_posts %}
+        <div class="max-w-3xl mt-12 pt-8 border-t border-slate-200">
+            <h2 class="text-xl font-bold text-slate-900 mb-6">Related Articles</h2>
+            <div class="grid sm:grid-cols-3 gap-6">
+                {% for post in related_posts %}
+                <a href="{% pageurl post %}" class="no-underline group">
+                    {% if post.featured_image %}
+                    {% image post.featured_image fill-280x160 as rel_img %}
+                    <img src="{{ rel_img.url }}" alt="{{ post.title }}" class="w-full h-32 object-cover rounded-lg mb-2">
+                    {% endif %}
+                    <h3 class="text-sm font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors mb-1">{{ post.title }}</h3>
+                    <time class="text-xs text-slate-400">{{ post.date|date:"M j, Y" }}</time>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Wrap overflowing tables in scrollable containers
+    const prose = document.querySelector('.prose');
+    if (prose) {
+        prose.querySelectorAll('table').forEach(t => {
+            if (t.scrollWidth > prose.clientWidth) {
+                const wrap = document.createElement('div');
+                wrap.style.overflowX = 'auto';
+                t.parentNode.insertBefore(wrap, t);
+                wrap.appendChild(t);
+            }
+        });
+    }
+
+    // Build TOC from h2/h3 headings
+    const content = document.querySelector('.prose');
+    const toc = document.getElementById('toc');
+    if (content && toc) {
+        const headings = content.querySelectorAll('h2, h3');
+        headings.forEach((h, i) => {
+            if (!h.id) h.id = 'heading-' + i;
+            const a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = h.textContent;
+            if (h.tagName === 'H3') a.classList.add('toc-h3');
+            toc.appendChild(a);
+        });
+    }
+</script>
+{% endblock %}

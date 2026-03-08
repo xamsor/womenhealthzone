@@ -1,0 +1,96 @@
+{% load static wagtailcore_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% include "includes/tracking.html" %}
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% elif page.title %}{{ page.title }}{% endif %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% if page.search_description %}{{ page.search_description }}{% else %}Free health calculators and evidence-based articles for women. Track your cycle, calculate BMI, find your ideal weight and more.{% endif %}{% endblock %}">
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <link rel="canonical" href="{% block canonical %}https://womenhealthzone.com/{% endblock %}">
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}{% if page.seo_title %}{{ page.seo_title }}{% elif page.title %}{{ page.title }}{% endif %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% if page.search_description %}{{ page.search_description }}{% else %}Free health calculators and evidence-based articles for women.{% endif %}{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}https://womenhealthzone.com/{% endblock %}">
+    <meta property="og:site_name" content="Women Health Zone">
+    <meta property="og:image" content="{% block og_image %}https://womenhealthzone.com{% static 'img/og-default.png' %}{% endblock %}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}{% if page.seo_title %}{{ page.seo_title }}{% elif page.title %}{{ page.title }}{% endif %}{% endblock %}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" sizes="32x32">
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" sizes="192x192">
+    <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://womenhealthzone.com/#organization",
+                "name": "Women Health Zone",
+                "url": "https://womenhealthzone.com",
+                "sameAs": []
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://womenhealthzone.com/#website",
+                "url": "https://womenhealthzone.com",
+                "name": "Women Health Zone",
+                "publisher": { "@id": "https://womenhealthzone.com/#organization" }
+            }
+        ]
+    }
+    </script>
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="{% static 'css/output.css' %}" as="style">
+    <link rel="preload" href="{% static 'fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+
+    <!-- Tailwind CSS (compiled) + self-hosted Inter font -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-white text-slate-700">
+
+    {% include "includes/nav.html" %}
+
+    {% block content %}{% endblock %}
+
+    {% include "includes/footer.html" %}
+
+    <!-- Navbar scroll effect + mobile menu -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
